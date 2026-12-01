@@ -48,7 +48,7 @@ export default function Work() {
         <div className="section-heading">
           <div>
             <h2 id="work-title">Selected work</h2>
-            <p>Client websites, online booking, and applications built in teams.</p>
+            <p>From a client website to a court-booking flow with online payments.</p>
           </div>
           <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">
             <Github size={18} aria-hidden="true" /> Explore my GitHub

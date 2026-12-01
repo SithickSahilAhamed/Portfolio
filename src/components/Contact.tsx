@@ -61,7 +61,7 @@ export default function Contact() {
         aria-describedby={errors[id] ? id + '-error' : undefined}
         className="contact-field"
       />
-      {errors[id] && <p id={id + '-error'} className="mt-1 text-sm text-red-800">{errors[id]}</p>}
+      {errors[id] && <p id={id + '-error'} className="contact-error mt-1 text-sm">{errors[id]}</p>}
     </div>
   );
 
@@ -96,12 +96,12 @@ export default function Contact() {
               aria-describedby={errors.message ? 'message-error' : undefined}
               className="contact-field"
             />
-            {errors.message && <p id="message-error" className="mt-1 text-sm text-red-800">{errors.message}</p>}
+            {errors.message && <p id="message-error" className="contact-error mt-1 text-sm">{errors.message}</p>}
           </div>
-          <button type="submit" disabled={isSubmitting} className="button disabled:cursor-wait disabled:opacity-70">
+          <button type="submit" disabled={isSubmitting} className="button button-primary disabled:cursor-wait disabled:opacity-70">
             {isSubmitting ? 'Sending…' : 'Send message'}
           </button>
-          <p role="status" className={delivery === 'failed' ? 'text-red-800' : undefined} hidden={!statusMessage}>
+          <p role="status" className={delivery === 'failed' ? 'contact-error' : undefined} hidden={!statusMessage}>
             {statusMessage}
           </p>
         </form>

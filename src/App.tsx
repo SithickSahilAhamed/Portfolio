@@ -8,7 +8,7 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div>
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-2"
@@ -16,7 +16,7 @@ function App() {
         Skip to content
       </a>
       <Navigation />
-      <main id="content">
+      <main id="content" tabIndex={-1}>
         <Hero />
         <Work />
         <About />

@@ -1,14 +1,15 @@
-import { profile } from '../content/site';
+import { profile, resumeHref } from '../content/site';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-page flex-col gap-2 px-5 py-8 text-sm text-muted sm:px-8 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="site-footer">
+      <div className="page-shell footer-content">
         <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p>Full-stack developer, {profile.location}</p>
+        <div>
+          {resumeHref && <a href={resumeHref} download>Résumé</a>}
+          <a href="#top">Back to top</a>
+        </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

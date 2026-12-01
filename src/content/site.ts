@@ -1,61 +1,29 @@
-/**
- * Portfolio copy, project links, and the résumé path.
- * Update this file when the résumé or a project changes.
- *
- * Set `resumeHref` to a file in `public/` (for example
- * "/resume/Sithick-Sahil-Ahamed.pdf") once that PDF is published.
- * Leave it null to hide the download action.
- */
 export const resumeHref: string | null = "/resume/Sithick-Sahil-Ahamed.pdf";
 
 export const profile = {
   name: "Sithick Sahil Ahamed",
-  givenName: "Sithick",
   role: "Full-stack developer",
-  location: "Chennai",
+  location: "Chennai, India",
   email: "sithicksahilahamed8625@gmail.com",
   phone: "+91 63822 56881",
   phoneHref: "tel:+916382256881",
   github: "https://github.com/SithickSahilAhamed",
-  githubLabel: "GitHub",
   linkedin: "https://www.linkedin.com/in/sithicksahilahamed/",
-  linkedinLabel: "LinkedIn",
   portrait: "/portrait.jpg",
-  portraitAlt: "Portrait of Sithick Sahil Ahamed",
+  portraitAlt: "Sithick Sahil Ahamed",
   introduction:
-    "I’m Sithick, a full-stack developer in Chennai. I’ve shipped a website for a paying client, led the React frontend for an education platform, and built booking and payment workflows for a court-booking app.",
+    "I build websites and web applications, from a client site for an accounting firm to online court bookings with Razorpay.",
 } as const;
-
-export const pageMeta = {
-  title: "Sithick Sahil Ahamed — Full-stack developer",
-  description:
-    "Sithick Sahil Ahamed is a full-stack developer in Chennai. He has shipped a client website, led the React frontend for a tuition-centre platform, and built booking and payment workflows.",
-} as const;
-
-export type ProjectLink = {
-  href: string;
-  label: string;
-};
 
 export type Project = {
   id: string;
   title: string;
-  audience: string;
-  role: string;
   status: string;
-  paragraphs: readonly string[];
-  delivered: string;
+  summary: string;
   technologies: readonly string[];
-  image?: {
-    src: string;
-    alt: string;
-  };
-  /** Shown when there is no screenshot. */
-  aside?: {
-    title: string;
-    lines: readonly string[];
-  };
-  links: readonly ProjectLink[];
+  image?: { src: string; alt: string };
+  aside?: { title: string; lines: readonly string[] };
+  links: readonly { href: string; label: string }[];
   featured: boolean;
 };
 
@@ -63,185 +31,131 @@ export const projects: readonly Project[] = [
   {
     id: "jafi-associates",
     title: "Jafi Associates",
-    audience: "Independent client project for a chartered accounting firm.",
-    role: "Requirements, design, build, and deployment",
-    status: "Shipped · 2024",
-    paragraphs: [
-      "Jafi Associates needed a public site that explained the firm’s audit, tax, and advisory services and gave clients a way to enquire.",
-      "I gathered the requirements, designed the interface, and built a responsive site in HTML, CSS, and JavaScript. I deployed it, and the firm is using the live site.",
-    ],
-    delivered: "Shipped and live. Visitors can read the services and send an enquiry.",
+    status: "Client website · 2024",
+    summary:
+      "Designed, built, and deployed a responsive site that helps clients find the firm’s audit, tax, and advisory services and send an enquiry.",
     technologies: ["HTML", "CSS", "JavaScript"],
     image: {
       src: "/screenshots/jafi-associates.png",
-      alt: "Homepage of the Jafi Associates website, showing the firm name, navigation, and contact details",
+      alt: "Jafi Associates homepage with the firm’s branding and service navigation",
     },
-    links: [
-      {
-        href: "https://jafiassociates.com/",
-        label: "Visit the Jafi Associates site",
-      },
-    ],
+    links: [{ href: "https://jafiassociates.com/", label: "Visit Jafi Associates" }],
     featured: true,
   },
   {
     id: "gameztofly",
     title: "GamezToFly",
-    audience: "Independent project for GamezToFly, a badminton academy in Porur.",
-    role: "Academy site and court-booking flow",
-    status: "Live site · 2026",
-    paragraphs: [
-      "The public site is the academy’s own site, not a separate demo. Visitors can read the coaching programmes and book a court on the same domain: choose an open slot, pay online, and get confirmation by email.",
-      "I built that guest path, including slot states, email-based booking management, and Razorpay checkout and receipts. I also worked on cancellation, refund, and validation scenarios.",
-    ],
-    delivered:
-      "The academy site is live, and court booking is on it. Guests choose a slot, pay, and receive an email confirmation.",
+    status: "Court booking platform · 2026",
+    summary:
+      "Built the guest booking flow for a badminton academy in Porur, including slot availability, Razorpay checkout, and email confirmations. Also worked on cancellations, refunds, and validation.",
     technologies: ["JavaScript", "Node.js", "Firebase", "Razorpay"],
     aside: {
-      title: "Guest journey",
+      title: "Guest booking flow",
       lines: [
-        "Choose a court and a time slot",
-        "Pay at checkout with Razorpay",
-        "Receive a receipt by email",
+        "Choose a court and time slot",
+        "Pay online with Razorpay",
+        "Get a confirmation by email",
       ],
     },
-    links: [
-      {
-        href: "https://www.gameztofly.com/",
-        label: "Visit the GamezToFly site",
-      },
-    ],
+    links: [{ href: "https://www.gameztofly.com/", label: "Visit GamezToFly" }],
     featured: true,
   },
   {
     id: "bubblee",
     title: "Bubblee Institution",
-    audience: "Team project for a tuition centre.",
-    role: "Led the React frontend; contributed to the API and database",
     status: "Team project · 2025",
-    paragraphs: [
-      "I led the React frontend: course listings, faculty details, and a contact form. I also contributed to the Express APIs and the MongoDB integration behind those screens.",
-    ],
-    delivered:
-      "The public repository holds the React frontend I led. The API and database work sat alongside that interface.",
+    summary:
+      "Led the React frontend for a tuition centre’s course listings, faculty pages, and contact form. Also contributed to the Express API and MongoDB integration.",
     technologies: ["React", "Express", "MongoDB"],
-    links: [
-      {
-        href: "https://github.com/SithickSahilAhamed/Bubblee",
-        label: "View the React frontend",
-      },
-    ],
+    links: [{ href: "https://github.com/SithickSahilAhamed/Bubblee", label: "View React frontend" }],
     featured: false,
   },
   {
     id: "bus-tracker",
-    title: "Real-Time Bus Tracking System",
-    audience: "Campus buses for Agni College of Technology.",
-    role: "Map interface, accounts, and live location updates",
+    title: "Campus Bus Tracker",
     status: "In development · since 2025",
-    paragraphs: [
-      "I am building a GPS tracking app for campus buses, aimed at commute visibility for 2,000+ students. Location updates go through REST APIs and Firebase, and a map shows where a bus is.",
-    ],
-    delivered:
-      "A public demo is available for the map and sign-in. I am still developing the tracking experience.",
+    summary:
+      "Building a map that shows live campus bus locations for Agni College of Technology. The public demo includes the map and sign-in.",
     technologies: ["React", "Firebase", "REST", "Leaflet"],
     image: {
       src: "/screenshots/bus-tracker-map.png",
-      alt: "ACT To Go homepage with a campus map and bus position markers",
+      alt: "Campus bus tracking map with bus position markers",
     },
     links: [
-      {
-        href: "https://bustracking-fe9fe.web.app/",
-        label: "Open the tracking demo",
-      },
-      {
-        href: "https://github.com/SithickSahilAhamed/BUS_TRACKER",
-        label: "View the source",
-      },
+      { href: "https://bustracking-fe9fe.web.app/", label: "Open demo" },
+      { href: "https://github.com/SithickSahilAhamed/BUS_TRACKER", label: "View source" },
     ],
     featured: false,
   },
   {
     id: "traffic-signal",
-    title: "Smart Traffic Signal Control",
-    audience: "Meta × Scaler hackathon prototype.",
-    role: "Integration, debugging, and the results dashboard",
-    status: "Prototype · 2026",
-    paragraphs: [
-      "This is a simulated junction, not a signal on a real road. I integrated a Deep Q-Network with an OpenEnv environment, debugged the training loop, and put the episode results on a dashboard.",
-    ],
-    delivered:
-      "A hackathon prototype of simulated signal decisions. It does not control a real intersection.",
+    title: "Smart Traffic Signals",
+    status: "Hackathon prototype · 2026",
+    summary:
+      "Integrated a Deep Q-Network with a simulated junction for the Meta × Scaler hackathon, debugged the training loop, and built a dashboard for episode results.",
     technologies: ["Python", "OpenEnv", "Deep Q-Network"],
-    links: [
-      {
-        href: "https://github.com/SithickSahilAhamed/traffic-ai",
-        label: "View the prototype source",
-      },
-    ],
+    links: [{ href: "https://github.com/SithickSahilAhamed/traffic-ai", label: "View source" }],
     featured: false,
   },
 ];
 
-export const skills: readonly { name: string; evidence: string }[] = [
+export const skills = [
   { name: "React", evidence: "Led the Bubblee frontend" },
-  { name: "HTML, CSS, and JavaScript", evidence: "Shipped the Jafi Associates site" },
+  { name: "HTML, CSS, and JavaScript", evidence: "Shipped the Jafi Associates website" },
   { name: "Node.js and Firebase", evidence: "Built the GamezToFly booking flow" },
-  { name: "Express and MongoDB", evidence: "Contributed APIs and data integration on Bubblee" },
-  { name: "Java, C++, SQL, and DSA", evidence: "Coursework, plus 150+ problems on Striver’s TUF" },
-];
+  { name: "Express and MongoDB", evidence: "Contributed API and database work on Bubblee" },
+  { name: "Java, C++, SQL, and DSA", evidence: "Coursework and 150+ practice problems on Striver’s TUF" },
+] as const;
 
 export const about = {
-  heading: "About and skills",
   paragraphs: [
-    "I study B.E. Information Technology at Agni College of Technology, graduating in 2027, with a CGPA of 8.59. I take a brief from a requirement through to an interface someone can use.",
-    "The skills below are the ones I have already used on a project, plus the foundations I practise in coursework.",
+    "I’m studying Information Technology at Agni College of Technology. My project work spans interface design, API integration, and deployment.",
+    "I enjoy the details that make an application usable, whether that’s showing which court slots are available or making it easier for a commuter to find a campus bus.",
   ],
 } as const;
 
 export const education = {
   degree: "B.E. Information Technology",
   school: "Agni College of Technology, Chennai",
-  dates: "2023–2027 · CGPA 8.59",
-  summary:
-    "Coursework covers software development, databases, and data structures and algorithms. I use those foundations on the projects above.",
-  certifications:
-    "Certifications: NPTEL Programming in Java, NPTEL Cloud Computing, EMC MERN Stack Development, and Cambridge English Upskill. Social Media Connect Star, Agni College of Technology, 2025.",
+  dates: "2023–2027 · CGPA 8.68",
+  certifications: [
+    "NPTEL Programming in Java",
+    "NPTEL Cloud Computing",
+    "EMC MERN Stack Development",
+    "Cambridge English Upskill",
+  ],
   leadership: [
     {
       title: "Technical symposium",
-      detail:
-        "I was Head and President of the 2025 technical symposium at Agni College of Technology. I coordinated 15+ volunteers and participants from 5+ colleges.",
+      detail: "Led the 2025 campus symposium and coordinated 15+ volunteers and participants from 5+ colleges.",
     },
     {
-      title: "St. Joseph’s College of Engineering",
-      detail: "I won first place in a technical symposium there, against 20+ teams.",
+      title: "First place at St. Joseph’s College of Engineering",
+      detail: "Won a technical symposium event against 20+ teams.",
     },
     {
-      title: "Department ambassador",
-      detail:
-        "Since 2023 I have been a student ambassador for the Information Technology department, the liaison between students and faculty. I also guide school students through hands-on AI sessions in the AICTE IDEA Lab.",
+      title: "IT department ambassador",
+      detail: "Connect students with faculty and guide school students through hands-on AI sessions in the AICTE IDEA Lab.",
     },
     {
-      title: "Speak to Lead",
-      detail:
-        "I am president of the Speak to Lead club (IRIS CLUB). I mentor members on public speaking.",
+      title: "Speak to Lead club president",
+      detail: "Mentor members of the IRIS Club in public speaking.",
     },
     {
-      title: "Class representative",
-      detail:
-        "In my first year I was class representative, the link between my class and the faculty.",
+      title: "First-year class representative",
+      detail: "Represented my class in discussions with faculty.",
+    },
+    {
+      title: "Social Media Connect Star",
+      detail: "Recognized by Agni College of Technology in 2025.",
     },
   ],
 } as const;
 
 export const contactCopy = {
-  heading: "Contact",
-  intro:
-    "I am looking for junior full-stack and backend roles. Email is the most direct way to reach me.",
+  heading: "Let’s connect",
+  intro: "I’m looking for junior full-stack and backend roles. Email is the most direct way to reach me.",
   sent: "Message sent. I will reply by email.",
-  draft:
-    "A draft opened in your email app. You still need to send it.",
-  unavailable:
-    "The form could not send the message. Email me directly and I will reply.",
+  draft: "A draft opened in your email app. You still need to send it.",
+  unavailable: "The form could not send the message. Email me directly and I will reply.",
 } as const;

@@ -1,15 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import { Expand, Linkedin, X } from 'lucide-react';
-import { gallery } from '../content/gallery';
+import { ChevronLeft, ChevronRight, Expand, Linkedin, X } from 'lucide-react';
+import { gallery, type GalleryAlbum } from '../content/gallery';
 import { profile } from '../content/site';
 
 export default function Gallery() {
-  const [selected, setSelected] = useState<(typeof gallery)[number] | null>(null);
+  const [album, setAlbum] = useState<GalleryAlbum | null>(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const photo = album?.photos[photoIndex];
 
   useEffect(() => {
-    if (selected && !dialogRef.current?.open) dialogRef.current?.showModal();
-  }, [selected]);
+    if (album) dialogRef.current?.showModal();
+  }, [album]);
+
+  const openAlbum = (item: GalleryAlbum) => {
+    setPhotoIndex(0);
+    setAlbum(item);
+  };
+
+  const movePhoto = (direction: number) => {
+    if (!album) return;
+    const total = album.photos.length;
+    setPhotoIndex((index) => (index + direction + total) % total);
+  };
 
   return (
     <section id="gallery" className="section-pad gallery-section" aria-labelledby="gallery-title">
@@ -24,33 +37,58 @@ export default function Gallery() {
           </a>
         </div>
         <ul className="gallery-grid">
-          {gallery.map((item) => (
-            <li key={item.src} className="gallery-card">
-              <button type="button" className="gallery-thumbnail" onClick={() => setSelected(item)} aria-label={'Enlarge ' + item.title}>
-                <img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" />
-                <span aria-hidden="true"><Expand size={18} /></span>
-              </button>
-              <div className="gallery-caption">
-                <h3>{item.title}</h3>
-                <p>{item.caption}</p>
-                <a className="text-link" href={item.post} target="_blank" rel="noreferrer" aria-label={'View LinkedIn post: ' + item.title}>
-                  View post
-                </a>
-              </div>
-            </li>
-          ))}
+          {gallery.map((item) => {
+            const cover = item.photos[0];
+            return (
+              <li key={item.post} className="gallery-card">
+                <button type="button" className="gallery-thumbnail" onClick={() => openAlbum(item)} aria-label={'View photos from ' + item.title}>
+                  <img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} loading="lazy" decoding="async" />
+                  <span aria-hidden="true">
+                    {item.photos.length > 1 && `${item.photos.length} photos`}
+                    <Expand size={18} />
+                  </span>
+                </button>
+                <div className="gallery-caption">
+                  <h3>{item.title}</h3>
+                  <p>{item.caption}</p>
+                  <a className="text-link" href={item.post} target="_blank" rel="noreferrer" aria-label={'View LinkedIn post: ' + item.title}>
+                    View post
+                  </a>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
-      <dialog ref={dialogRef} className="gallery-dialog" aria-labelledby="gallery-dialog-title" onClose={() => setSelected(null)}>
-        {selected && (
+      <dialog
+        ref={dialogRef}
+        className="gallery-dialog"
+        aria-labelledby="gallery-dialog-title"
+        onClose={() => setAlbum(null)}
+        onKeyDown={(event) => {
+          if (!album || album.photos.length < 2) return;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            movePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}
+      >
+        {album && photo && (
           <div className="gallery-dialog-content">
             <div className="gallery-dialog-header">
-              <h3 id="gallery-dialog-title">{selected.title}</h3>
+              <h3 id="gallery-dialog-title">{album.title}</h3>
               <form method="dialog">
                 <button className="gallery-close" type="submit" aria-label="Close photo"><X size={22} aria-hidden="true" /></button>
               </form>
             </div>
-            <img src={selected.src} width={selected.width} height={selected.height} alt={selected.alt} />
+            <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} />
+            {album.photos.length > 1 && (
+              <div className="gallery-controls">
+                <button className="gallery-close" type="button" onClick={() => movePhoto(-1)} aria-label="Previous photo"><ChevronLeft size={22} aria-hidden="true" /></button>
+                <p role="status">{photoIndex + 1} of {album.photos.length}</p>
+                <button className="gallery-close" type="button" onClick={() => movePhoto(1)} aria-label="Next photo"><ChevronRight size={22} aria-hidden="true" /></button>
+              </div>
+            )}
           </div>
         )}
       </dialog>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Linkedin, X } from 'lucide-react';
-import { gallery, type GalleryAlbum } from '../content/gallery';
+import { gallery, gencodarePost, type GalleryAlbum } from '../content/gallery';
 import { profile } from '../content/site';
 
 export default function Gallery() {
@@ -59,6 +59,22 @@ export default function Gallery() {
             );
           })}
         </ul>
+        <article className="gallery-card gallery-post" aria-labelledby="gencodare-title">
+          <h3 id="gencodare-title">GENCODARE ’26</h3>
+          <p>Parthiban R’s recap of the 24-hour hackathon, where I served as technical lead.</p>
+          <details className="gallery-post-embed">
+            <summary>Show LinkedIn post</summary>
+            <iframe
+              src={gencodarePost.embedUrl}
+              title="Parthiban R’s LinkedIn post about GENCODARE ’26"
+              width={504}
+              height={627}
+              loading="lazy"
+              allowFullScreen
+            />
+          </details>
+          <a className="text-link" href={gencodarePost.url} target="_blank" rel="noreferrer">Open on LinkedIn</a>
+        </article>
       </div>
       <dialog
         ref={dialogRef}

@@ -146,6 +146,13 @@ h1, h2, h3 { font-family: var(--display); }
 .gallery-caption h3 { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
 .gallery-caption p { margin-top: .4rem; color: var(--muted); }
 .gallery-caption a { min-height: 2.75rem; margin-top: .4rem; }
+.gallery-post { margin-top: 1.3rem; padding: clamp(1rem, 2.6vw, 1.6rem); }
+.gallery-post h3 { font-size: 1.55rem; font-weight: 800; letter-spacing: -.03em; }
+.gallery-post p { margin-top: .4rem; color: var(--muted); }
+.gallery-post-embed { margin-top: .75rem; }
+.gallery-post-embed summary { width: fit-content; padding-block: .55rem; cursor: pointer; color: var(--accent); font-weight: 700; }
+.gallery-post-embed iframe { display: block; width: min(100%, 31.5rem); margin-block: .4rem .65rem; border: 0; border-radius: .65rem; color-scheme: light; background: white; }
+.gallery-post .text-link { min-height: 2.75rem; }
 .gallery-dialog { margin: auto; width: min(100% - 2rem, 48rem); max-height: calc(100dvh - 2rem); border: 1px solid #52688d; border-radius: 1rem; background: var(--surface); color: var(--ink); }
 .gallery-dialog::backdrop { background: #030714da; }
 .gallery-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }

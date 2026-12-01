@@ -12,6 +12,11 @@ export type GalleryAlbum = {
   photos: readonly [GalleryPhoto, ...GalleryPhoto[]];
 };
 
+export const gencodarePost = {
+  url: "https://www.linkedin.com/posts/parthiban-r-_gencodare26-studentinnovation-innovation-activity-7517245201426350081-KIIn",
+  embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7517245198163394560?collapsed=1",
+} as const;
+
 export const gallery: readonly GalleryAlbum[] = [
   {
     title: "ZENSYRA ?26",
